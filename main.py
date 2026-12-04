@@ -31,7 +31,7 @@ def main() -> int:
         print(f"error: entry must be a single line, got {len(lines)}",
               file=sys.stderr)
         return 1
-    if any(ord(ch) < 0x20 and ch not in ("\t",) for ch in text):
+    if any(ord(ch) < 0x20 and ch not in ("\t", "\n", "\r") for ch in text):
         print("error: entry contains control characters", file=sys.stderr)
         return 1
 
